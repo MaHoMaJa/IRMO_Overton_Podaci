@@ -1,0 +1,310 @@
+<style>
+.irmo-citati * { box-sizing: border-box; margin: 0; padding: 0; font-family: inherit; }
+.irmo-citati { width: 100%; }
+
+.irmo-intro { margin-bottom: 1.5rem; }
+.irmo-intro p { font-size: 15px; line-height: 1.7; color: #444; margin-bottom: 0.75rem; }
+.irmo-intro p:last-child { margin-bottom: 0; }
+
+.irmo-stats { display: flex; gap: 10px; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.irmo-stat { background: #f4f4f2; border-radius: 6px; padding: 0.75rem 1rem; flex: 1; min-width: 90px; }
+.irmo-stat-label { font-size: 12px; color: #888; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+.irmo-stat-val { font-size: 24px; font-weight: 700; color: #1a1a1a; line-height: 1; }
+
+.irmo-filters { display: flex; gap: 8px; margin-bottom: 0.75rem; flex-wrap: wrap; align-items: center; }
+.irmo-filters label { font-size: 14px; color: #555; white-space: nowrap; }
+.irmo-filters select { font-size: 14px; padding: 5px 8px; border-radius: 5px; border: 1px solid #ccc; background: #fff; color: #222; flex: 1; min-width: 160px; max-width: 260px; }
+
+.irmo-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1rem; align-items: center; }
+.irmo-legend-label { font-size: 11px; color: #888; margin-right: 2px; }
+
+.irmo-ob { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.irmo-ob-igo   { background: #ddeeff; color: #0a3d6b; }
+.irmo-ob-eu    { background: #ebebff; color: #2d2880; }
+.irmo-ob-gov   { background: #d8f5ec; color: #054834; }
+.irmo-ob-think { background: #fef3d8; color: #5c3600; }
+.irmo-ob-ngo   { background: #fde8e0; color: #5a1c08; }
+.irmo-ob-parl  { background: #e5f0da; color: #1d4208; }
+
+.irmo-author-tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; margin: 2px 2px 2px 0; background: #e5f0da; color: #1d4208; font-weight: 500; }
+.irmo-cite-n { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 12px; font-weight: 700; background: #ddeeff; color: #0a3d6b; }
+
+.irmo-doi { color: #1a5ca8; font-size: 12px; text-decoration: none; }
+.irmo-doi:hover { text-decoration: underline; }
+.irmo-plink { color: #1a5ca8; text-decoration: none; font-size: 13px; line-height: 1.4; }
+.irmo-plink:hover { text-decoration: underline; }
+.irmo-pmeta { font-size: 12px; color: #999; margin-top: 2px; }
+
+.irmo-no-results { padding: 2rem; text-align: center; color: #999; font-size: 15px; }
+
+/* ── Desktop table ── */
+.irmo-table-wrap { overflow-x: auto; }
+.irmo-table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+.irmo-table th { text-align: left; font-size: 12px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 8px; border-bottom: 2px solid #e5e5e5; }
+.irmo-table td { padding: 8px 8px; vertical-align: top; border-bottom: 1px solid #efefef; color: #222; }
+.irmo-table tr:last-child td { border-bottom: none; }
+.irmo-table tr:hover td { background: #f9f9f7; }
+.irmo-plist { list-style: none; padding: 0; }
+.irmo-plist li { padding: 4px 0; border-bottom: 1px solid #f0f0f0; }
+.irmo-plist li:last-child { border-bottom: none; }
+
+/* ── Mobile cards ── */
+.irmo-cards { display: none; }
+.irmo-card { border: 1px solid #e5e5e5; border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem; background: #fff; }
+.irmo-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 0.5rem; }
+.irmo-card-title { font-size: 14px; font-weight: 600; color: #1a1a1a; line-height: 1.4; flex: 1; }
+.irmo-card-meta { font-size: 12px; color: #999; margin: 4px 0 6px; }
+.irmo-card-policies { margin-top: 8px; }
+.irmo-card-policies-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: #aaa; margin-bottom: 4px; }
+
+@media (max-width: 680px) {
+  .irmo-table-wrap { display: none; }
+  .irmo-cards { display: block; }
+  .irmo-filters { flex-direction: column; align-items: stretch; }
+  .irmo-filters select { max-width: 100%; }
+  .irmo-filters label { margin-bottom: -4px; }
+  .irmo-stat-val { font-size: 20px; }
+}
+</style>
+
+<div class="irmo-citati">
+
+  <div class="irmo-intro">
+    <p>Prikazani radovi istraživača Instituta za razvoj i međunarodne odnose (IRMO) evidentirani su u bazi <a class="irmo-doi" href="https://www.overton.io/" target="_blank" rel="noopener">Overton</a> kao citirani u dokumentima javnih politika međunarodnih organizacija, vladinih tijela, think tankova i sličnih institucija. Overton je specijalizirana bibliometrijska baza koja prati citiranost akademskih radova u literaturi javnih politika, te daje dodatnu vrijednost znanstvenim radovima u pogledu utjecaja na društvo i politike kao dodatak klasičnim bazama poput Web of Science ili Scopus koje bilježe citiranost unutar akademske zajednice.</p>
+    <p>Popis obuhvaća radove objavljene u razdoblju od 2009. do 2024. godine, te kontinuirano se ažurira, a dokumenti javnih politika koji ih citiraju potječu iz institucija poput Svjetske banke, Europske komisije, OECD-a, UNIDO-a.</p>
+    <p>S obzirom na obuhvat baze Overton, prikazani popis treba razumjeti kao djelomičan pregled, a ne kao iscrpan prikaz ukupne policy citiranosti IRMO-ovih istraživača i istraživačica. Podaci su izvezeni iz Overtona u travnju 2026. godine.</p>
+  </div>
+
+  <div class="irmo-stats">
+    <div class="irmo-stat"><div class="irmo-stat-label">Jedinstvenih radova</div><div class="irmo-stat-val">24</div></div>
+    <div class="irmo-stat"><div class="irmo-stat-label">Dokumenata javnih politika</div><div class="irmo-stat-val">50+</div></div>
+    <div class="irmo-stat"><div class="irmo-stat-label">Ukupno citata</div><div class="irmo-stat-val">62</div></div>
+  </div>
+
+  <div class="irmo-filters">
+    <label>Autor:</label>
+    <select id="irmo-author-f" onchange="irmoFilter()"><option value="">Svi autori</option></select>
+    <label>Tip organizacije:</label>
+    <select id="irmo-org-f" onchange="irmoFilter()">
+      <option value="">Sve organizacije</option>
+      <option value="IGO">IGO (međuvladine org.)</option>
+      <option value="EU">EU institucija</option>
+      <option value="Vlada">Vlada / javno tijelo</option>
+      <option value="Think tank">Think tank / istraž. centar</option>
+      <option value="NGO">NGO / zaklada</option>
+      <option value="Parlament">Parlamentarno tijelo</option>
+    </select>
+  </div>
+
+  <!-- Desktop table -->
+  <div class="irmo-table-wrap">
+    <table class="irmo-table">
+      <colgroup><col style="width:19%"><col style="width:30%"><col style="width:5%"><col style="width:46%"></colgroup>
+      <thead>
+        <tr>
+          <th>IRMO autori</th>
+          <th>Rad (naslov + DOI)</th>
+          <th style="text-align:center;">Citata</th>
+          <th>Dokumenti javnih politika koji citiraju</th>
+        </tr>
+      </thead>
+      <tbody id="irmo-tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Mobile cards -->
+  <div class="irmo-cards" id="irmo-cards"></div>
+
+</div>
+
+<script>
+(function(){
+const OC = {"IGO":"irmo-ob-igo","EU":"irmo-ob-eu","Vlada":"irmo-ob-gov","Think tank":"irmo-ob-think","NGO":"irmo-ob-ngo","Parlament":"irmo-ob-parl"};
+
+const DATA = [
+  {a:["Šelo-Šabić Senada"],t:"Rule of Law, Corruption and Democratic Accountability in the Course of EU Enlargement",doi:"10.1080/13501763.2017.1315162",y:"2017",n:"Elbasani & Šelo Šabić",c:9,p:[
+    {t:"Party Membership in Contemporary Europe",u:"https://www.martenscentre.eu/publication/party-membership-in-contemporary-europe/",o:"Wilfried Martens Centre",g:"Belgija",tp:"Think tank",y:"2026"},
+    {t:"The (geo)politics of democracy in wider Europe",u:"https://op.europa.eu/en/publication-detail/-/publication/ab2fa008-605f-11f0-a9d0-01aa75ed71a1/language-en",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2025"},
+    {t:"Tako slični, a tako različiti – usporedba mladih u JI Europi",u:"http://www.fes.de/cgi-bin/gbv.cgi?id=17432&ty=pdf",o:"Friedrich-Ebert-Stiftung",g:"Njemačka",tp:"NGO",y:"2020"},
+    {t:"So similar and yet, so different (alt. verzija)",u:"http://www.fes.de/cgi-bin/gbv.cgi?id=17433&ty=pdf",o:"Friedrich-Ebert-Stiftung",g:"Njemačka",tp:"NGO",y:"2020"},
+    {t:"Robert Schuman Centre Annual Report 2018",u:"https://op.europa.eu/en/publication-detail/-/publication/7d424afd-db7e-11ea-adf7-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2019"},
+    {t:"Rule of Law Challenges in the Western Balkans",u:"https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/14260",o:"Institute of Development Studies",g:"UK",tp:"Think tank",y:"2018"},
+    {t:"Robert Schuman Centre Annual Report 2017",u:"https://op.europa.eu/en/publication-detail/-/publication/1ed0d234-b4a7-11e8-99ee-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2018"},
+    {t:"The missing dimension in rule of law policy",u:"https://www.clingendael.org/publication/missing-dimension-rule-law-policy",o:"Clingendael",g:"Nizozemska",tp:"Think tank",y:"2018"},
+    {t:"Perspectives Southeastern Europe #4: Captured states in the Balkans",u:"https://www.boell.de/en/2017/09/29/perspectives-southeastern-europe-3-captured-states-balkans",o:"Heinrich-Böll-Stiftung",g:"Njemačka",tp:"NGO",y:"2017"}
+  ]},
+  {a:["Boromisa Ana-Maria"],t:"Barriers to Competition in Croatia: The Role of Government Regulation (World Bank Working Paper)",doi:"10.1596/1813-9450-5100",y:"2009",n:"De Rosa, Madzarevic-Sujster, Boromisa, Sonje",c:9,p:[
+    {t:"The Markets and Competition Policy Assessment Toolkit",u:"https://hdl.handle.net/10986/42649",o:"World Bank",g:"IGO",tp:"IGO",y:"2025"},
+    {t:"Western Balkans Regular Economic Report No. 15",u:"https://openknowledge.worldbank.org/handle/10986/31506",o:"World Bank",g:"IGO",tp:"IGO",y:"2019"},
+    {t:"Republic of Armenia: Drivers of Dynamism",u:"https://openknowledge.worldbank.org/handle/10986/30213",o:"World Bank",g:"IGO",tp:"IGO",y:"2018"},
+    {t:"A Step Ahead: Competition Policy for Shared Prosperity",u:"https://dx.doi.org/10.1596/978-1-4648-0945-3",o:"OECD",g:"IGO",tp:"IGO",y:"2017"},
+    {t:"A Step Ahead (World Bank alt. verzija)",u:"https://openknowledge.worldbank.org/handle/10986/27527",o:"World Bank",g:"IGO",tp:"IGO",y:"2017"},
+    {t:"IFC Jobs Study",u:"https://openknowledge.worldbank.org/handle/10986/16979",o:"World Bank",g:"IGO",tp:"IGO",y:"2014"},
+    {t:"Product Market Regulation",u:"https://dx.doi.org/10.1787/5km68g3d1xzn-en",o:"OECD",g:"IGO",tp:"IGO",y:"2010"}
+  ]},
+  {a:["Raditya-Ležaić","Boromisa Ana-Maria","Tišma Sanja"],t:"Komparativni pregled obrazovanja za održivi razvoj i istraživanje potreba za stručnjacima u Hrvatskoj",doi:"10.17234/socekol.27.2.3",y:"2018",n:"",c:6,p:[
+    {t:"EU Education and Training Monitor 2024 (Publications Office)",u:"https://op.europa.eu/en/publication-detail/-/publication/33ff7951-ac70-11ef-acb1-01aa75ed71a1/language-en",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2024"},
+    {t:"EU Education and Training Monitor 2024 – radni dokument (EP)",u:"https://www.europarl.europa.eu/RegData/docs_autres_institutions/commission_europeenne/swd/2024/0500/COM_SWD(2024)0500(PAR12)_EN.pdf",o:"European Parliament Plenary",g:"EU",tp:"Parlament",y:"2024"},
+    {t:"EU Education and Training Monitor 2024 – radni dokument (CoR)",u:"https://webapi2016.cor.europa.eu/v1/documents/swd500-2024_part12_ext_en.docx/pdf",o:"European Committee of the Regions",g:"EU",tp:"EU",y:"2024"},
+    {t:"EU Education and Training Monitor 2023 (Publications Office)",u:"https://op.europa.eu/en/publication-detail/-/publication/255061ac-8ce8-11ee-8aa6-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2023"},
+    {t:"EU Education and Training Monitor 2023 – radni dokument (EP)",u:"https://www.europarl.europa.eu/RegData/docs_autres_institutions/commission_europeenne/swd/2023/0450/COM_SWD(2023)0450(PAR12)_EN.pdf",o:"European Parliament Plenary",g:"EU",tp:"Parlament",y:"2023"},
+    {t:"EU Education and Training Monitor 2023 – radni dokument (CoR)",u:"https://webapi2016.cor.europa.eu/v1/documents/swd450-2023_part12_ext_en.docx/pdf",o:"European Committee of the Regions",g:"EU",tp:"EU",y:"2023"}
+  ]},
+  {a:["Bilić Paško"],t:"Search algorithms, hidden labour and information control (Big Data & Society)",doi:"10.1177/2053951716652159",y:"2016",n:"",c:4,p:[
+    {t:"Rapport – Mission franco-québécoise sur la découvrabilité",u:"https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/culture-communications/publications-adm/rapport/Decouvrabilite-Rapport.pdf",o:"Province of Québec",g:"Kanada",tp:"Vlada",y:"2020"},
+    {t:"rapport sur découvrabilité en ligne des contenus culturels francophones",u:"https://www.vie-publique.fr/rapport/277472-rapport-sur-decouvrabilite-en-ligne-des-contenus-culturels-francophones",o:"La Documentation Française",g:"Francuska",tp:"Vlada",y:"2020"},
+    {t:"Der automatisierte öffentliche Raum",u:"https://www.rosalux.de/publikation/id/38110/der-automatisierte-oeffentliche-raum",o:"Rosa-Luxemburg-Stiftung",g:"Njemačka",tp:"NGO",y:"2017"},
+    {t:"The hidden human labour behind search engine algorithms",u:"https://blogs.lse.ac.uk/businessreview/2017/04/22/the-hidden-human-labour-behind-search-engine-algorithms/",o:"LSE Business Review",g:"UK",tp:"Think tank",y:"2017"}
+  ]},
+  {a:["Demonja Damir"],t:"Cultural tourism in Croatia after the implementation of the Strategy of development of cultural tourism",doi:"10.5937/turizam1301001d",y:"2013",n:"",c:4,p:[
+    {t:"Cultural Heritage and Sustainable Development",u:"http://ayla.culture.gr/wp-content/uploads/2017/10/INHERIT-BOOK-PRINT-2.pdf",o:"Government of Greece",g:"Grčka",tp:"Vlada",y:"2017"},
+    {t:"2nd Environmental Performance Review of Croatia",u:"https://unece.org/info/publications/pub/2168",o:"United Nations ECE",g:"IGO",tp:"IGO",y:"2014"},
+    {t:"Environmental performance reviews: Croatia – second review",u:"https://digitallibrary.un.org/record/4028339?ln=en",o:"United Nations",g:"IGO",tp:"IGO",y:"2014"}
+  ]},
+  {a:["Čučković Nevenka"],t:"EU R&D Funding as a Way of Incentivizing Innovation of SMEs: A Review of Impacts",doi:"10.15179/ces.20.2.4",y:"2019",n:"Čučković & Vučković",c:3,p:[
+    {t:"Study on scoping and mapping of frugal and reverse innovation in Europe",u:"https://op.europa.eu/en/publication-detail/-/publication/639c142b-f260-11ef-981b-01aa75ed71a1/language-en",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2025"},
+    {t:"The Agenda of the New EU Institutional Cycle",u:"https://www.martenscentre.eu/publication/the-agenda-of-the-new-eu-institutional-cycle/",o:"Wilfried Martens Centre",g:"Belgija",tp:"Think tank",y:"2024"},
+    {t:"Study on the effectiveness of public innovation support for SMEs in Europe",u:"https://op.europa.eu/en/publication-detail/-/publication/d031aa03-9295-11eb-b85c-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2021"}
+  ]},
+  {a:["Bilić Paško","Primorac Jaka"],t:"The Digital Advertising Gap and the Online News Industry in Croatia (Medijske studije)",doi:"10.20901/ms.9.18.4",y:"2018",n:"",c:3,p:[
+    {t:"Monitoring media pluralism in the digital era (2023)",u:"https://op.europa.eu/en/publication-detail/-/publication/e5586ae5-2512-11ee-94cb-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2023"},
+    {t:"Monitoring media pluralism – Croatia 2021 (CMPF)",u:"https://op.europa.eu/en/publication-detail/-/publication/74f030e2-06dd-11ec-b5d3-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2021"},
+    {t:"Monitoring media pluralism – Croatia 2018–19 (CMPF)",u:"https://op.europa.eu/en/publication-detail/-/publication/7e94d312-dd0c-11ea-adf7-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2020"}
+  ]},
+  {a:["Butković Hrvoje"],t:"The Impacts of Executive Responses on Democracy During the COVID-19 Crisis in Croatia, Slovenia and Austria",doi:"10.32422/cjir.49",y:"2021",n:"",c:3,p:[
+    {t:"Parliamentary oversight of governments' COVID-19 response: Literature review (EPRS)",u:"https://www.europarl.europa.eu/thinktank/en/document/EPRS_STU(2023)740217",o:"European Parliamentary Research Service",g:"EU",tp:"Parlament",y:"2023"},
+    {t:"Parliamentary oversight of governments' COVID-19 response (Publications Office)",u:"https://op.europa.eu/en/publication-detail/-/publication/349dc17f-a766-11ed-b508-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2023"}
+  ]},
+  {a:["Čučković Nevenka"],t:"The effects of EU R&I funding on SME Innovation and business performance in new EU member states: firm-level evidence",doi:"10.2298/eka2128007c",y:"2021",n:"Čučković & Vučković",c:2,p:[
+    {t:"The Agenda of the New EU Institutional Cycle",u:"https://www.martenscentre.eu/publication/the-agenda-of-the-new-eu-institutional-cycle/",o:"Wilfried Martens Centre",g:"Belgija",tp:"Think tank",y:"2024"},
+    {t:"Science, research and innovation performance of the EU",u:"https://op.europa.eu/en/publication-detail/-/publication/c683268c-3cdc-11ef-ab8f-01aa75ed71a1/language-en",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2024"}
+  ]},
+  {a:["Jelinčić Daniela Angelina","Šveb Dragija Marta"],t:"Can Museums Help Visitors Thrive? Review of Studies on Psychological Wellbeing in Museums (Behavioural Sciences)",doi:"10.3390/bs12110458",y:"2022",n:"Dragija & Jelinčić",c:2,p:[
+    {t:"Measuring social and cultural infrastructure (Bennett Institute)",u:"https://www.bennettinstitute.cam.ac.uk/publications/measuring-social-and-cultural-infrastructure/",o:"Bennett Institute for Public Policy",g:"UK",tp:"Think tank",y:"2025"},
+    {t:"Measuring Social and Cultural Infrastructure (British Academy)",u:"https://www.thebritishacademy.ac.uk/publications/measuring-social-and-cultural-infrastructure/",o:"British Academy",g:"UK",tp:"Think tank",y:"2025"}
+  ]},
+  {a:["Tišma Sanja","Boromisa Ana-Maria"],t:"Environmental Finance and Development (knjiga, Routledge)",doi:"10.4324/9780203115817",y:"2012",n:"Tišma, Boromisa & Pavičić Kaselj",c:2,p:[
+    {t:"2nd Environmental Performance Review of Croatia",u:"https://unece.org/info/publications/pub/2168",o:"United Nations ECE",g:"IGO",tp:"IGO",y:"2014"},
+    {t:"Environmental performance reviews: Croatia – second review",u:"https://digitallibrary.un.org/record/4028339?ln=en",o:"United Nations",g:"IGO",tp:"IGO",y:"2014"}
+  ]},
+  {a:["Maleković Sanja"],t:"Regional development in North-East Montenegro (poglavlje u: Decentralisation and Local Development in South East Europe, Palgrave)",doi:"10.1057/9781137295651",y:"2013",n:"Bartlett, Šišević & Maleković",c:2,p:[
+    {t:"From University to Employment: Higher Education Provision and Labour Market Needs in the Western Balkans",u:"https://www.lse.ac.uk/business/consulting/reports/from-university-to-employment",o:"LSE Consulting",g:"UK",tp:"Think tank",y:"2017"},
+    {t:"From university to employment: higher education provision in Montenegro",u:"https://op.europa.eu/en/publication-detail/-/publication/e89648f2-c682-11e6-a6db-01aa75ed71a1/language-en/format-PDF",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2016"}
+  ]},
+  {a:["Boromisa Ana-Maria"],t:"Energy Governance in Croatia (poglavlje u: Handbook of Energy Governance in Europe, Springer)",doi:"10.1007/978-3-030-43250-8_5",y:"2022",n:"",c:1,p:[
+    {t:"Carbon Pricing Implementation Support in Moldova",u:"https://hdl.handle.net/10986/44508",o:"World Bank",g:"IGO",tp:"IGO",y:"2026"}
+  ]},
+  {a:["Primorac Jaka","Uzelac Aleksandra"],t:"Pandemic cultural policy: A comparative perspective on COVID-19 measures and their effect on cultural policies in Europe",doi:"10.1080/10286632.2022.2154342",y:"2022",n:"Hylland, Burri, Gidlund, Handke, Rodríguez Morató, Oakley, Primorac, Uzelac",c:1,p:[
+    {t:"Gestión y Análisis de Políticas Públicas, br. 38",u:"https://cpage.mpr.gob.es/producto/gestion-y-analisis-de-politicas-publicas-51/",o:"Boletín Oficial del Estado",g:"Španjolska",tp:"Vlada",y:"2025"}
+  ]},
+  {a:["Bilić Paško","Primorac Jaka"],t:"Technology, Labour and Politics in the 21st Century: Old Struggles in New Clothing (poglavlje, Palgrave)",doi:"10.1007/978-3-319-76279-1_1",y:"2018",n:"Bilić, Primorac & Valtýsson",c:1,p:[
+    {t:"Digital work in the planetary market",u:"https://idl-bnc-idrc.dspacedirect.org/handle/10625/61034",o:"International Development Research Centre",g:"Kanada",tp:"Think tank",y:"2022"}
+  ]},
+  {a:["Boromisa Ana-Maria","Raditya-Ležaić"],t:"Croatian commercial diplomacy – stepping stone toward economic recovery?",doi:"10.1504/ijdipe.2014.064798",y:"2014",n:"",c:1,p:[
+    {t:"Loughborough University written evidence to UK Parliament (ELG0018)",u:"https://committees.parliament.uk/writtenevidence/122529/pdf/",o:"UK Parliament Select Committee",g:"UK",tp:"Parlament",y:"2023"}
+  ]},
+  {a:["Primorac Jaka"],t:"The Place and Role of Culture in the EU Agenda: Policy Implications of the Creative Europe Programme (Medijska istraživanja)",doi:"10.22572/mi.23.1.1",y:"2017",n:"Primorac et al.",c:1,p:[
+    {t:"Evaluating the impact of the Creative Europe programme in cities and regions",u:"https://op.europa.eu/en/publication-detail/-/publication/6c13a3ce-9766-11f0-97c8-01aa75ed71a1/language-en",o:"Publications Office of the EU",g:"EU",tp:"EU",y:"2025"}
+  ]},
+  {a:["Jelinčić Daniela Angelina","Šveb Dragija Marta"],t:"Financial Sustainability of Cultural Heritage: A Review of Crowdfunding in Europe (Journal of Risk and Financial Management)",doi:"10.3390/jrfm14030101",y:"2021",n:"Jelinčić & Šveb",c:1,p:[
+    {t:"Privat kulturfinansiering – Kulturanalys",u:"https://kulturanalys.se/publikation/privat-kulturfinansiering/",o:"Myndigheten för kulturpolitiska utvärderingar och analyser",g:"Švedska",tp:"Vlada",y:"2024"}
+  ]},
+  {a:["Puljiz Jakša","Funduk Marina","Biondić Jazbec Ivana"],t:"Revitalizing from Ashes: Economic Development and Business Resilience in the City of Vukovar (Economies)",doi:"10.3390/economies12020043",y:"2024",n:"",c:1,p:[
+    {t:"Industrial policies in conflict and post-conflict situations (UNIDO Working Paper)",u:"https://downloads.unido.org/ot/41/19/41195764/WP_4_2026.pdf",o:"UNIDO",g:"IGO",tp:"IGO",y:"2026"}
+  ]},
+  {a:["Knezović Sandro"],t:"Croatia's police and security community building in the Western Balkans (poglavlje, Routledge)",doi:"10.4324/9781315608082-6",y:"2018",n:"Knezović, Cvrtila & Vučinovič",c:1,p:[
+    {t:"Coordination of Security and Justice Work in the Western Balkans",u:"https://opendocs.ids.ac.uk/opendocs/handle/20.500.12413/14967",o:"Institute of Development Studies",g:"UK",tp:"Think tank",y:"2019"}
+  ]},
+  {a:["Tišma Sanja","Jelinčić Daniela Angelina","Tolić Mandić Iva"],t:"Tko se boji vuka još? Socio-ekonomski i kulturološki učinci obitavanja vuka u Hrvatskoj (Socijalna ekologija)",doi:"10.17234/socekol.30.1.6",y:"2021",n:"Tišma, Jelinčić, Tolić, Solić & Malić Limari",c:1,p:[
+    {t:"Large Carnivores in the Dinarides: Management, Monitoring, Threats and Conflicts",u:"https://adelphi.de/en/publications/large-carnivores-in-the-dinarides-management-monitoring-threats-and-conflicts",o:"Adelphi",g:"Njemačka",tp:"Think tank",y:"2022"}
+  ]},
+  {a:["Obuljen Koržinek Nina","Primorac Jaka"],t:"Article 4: Definitions – UNESCO Convention on Cultural Expressions (poglavlje, Springer)",doi:"10.1007/978-3-642-25995-1_6",y:"2012",n:"Obuljen et al.",c:1,p:[
+    {t:"Ecuador – National Communication NC4 / Biennial Update Report BUR2",u:"https://unfccc.int/documents/626650",o:"UNFCCC",g:"IGO",tp:"IGO",y:"2023"}
+  ]}
+];
+
+function uniqueAuthors() {
+  const s = new Set();
+  DATA.forEach(d => d.a.forEach(x => s.add(x)));
+  return [...s].sort((a,b) => a.split(' ').pop().localeCompare(b.split(' ').pop(),'hr'));
+}
+
+function init() {
+  const sel = document.getElementById('irmo-author-f');
+  uniqueAuthors().forEach(a => {
+    const o = document.createElement('option');
+    o.value = a; o.textContent = a; sel.appendChild(o);
+  });
+}
+
+function policyItem(p) {
+  const cls = OC[p.tp] || 'irmo-ob-gov';
+  const badge = `<span class="irmo-ob ${cls}">${p.tp}</span>`;
+  const meta = `<div class="irmo-pmeta">${badge} ${p.o} · ${p.g} · ${p.y}</div>`;
+  return `<li><a class="irmo-plink" href="${p.u}" target="_blank" rel="noopener">${p.t}</a>${meta}</li>`;
+}
+
+function renderTable(rows) {
+  const tbody = document.getElementById('irmo-tbody');
+  const cards = document.getElementById('irmo-cards');
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="4" class="irmo-no-results">Nema rezultata za odabrani filter.</td></tr>';
+    cards.innerHTML = '<div class="irmo-no-results">Nema rezultata za odabrani filter.</div>';
+    return;
+  }
+  rows.sort((a,b) => b.c - a.c);
+
+  // Table rows
+  tbody.innerHTML = rows.map(r => {
+    const tags = r.a.map(x => `<span class="irmo-author-tag">${x}</span>`).join('');
+    const note = r.n ? `<br><span style="font-size:11px;color:#999;font-style:italic;">${r.n}</span>` : '';
+    const pols = r.p.map(policyItem).join('');
+    return `<tr>
+      <td>${tags}${note}<br><span style="font-size:11px;color:#aaa;">${r.y}</span></td>
+      <td><span style="line-height:1.4;">${r.t}</span><br><a class="irmo-doi" href="https://doi.org/${r.doi}" target="_blank" rel="noopener">DOI: ${r.doi}</a></td>
+      <td style="text-align:center;"><span class="irmo-cite-n">${r.c}</span></td>
+      <td><ul class="irmo-plist">${pols}</ul></td>
+    </tr>`;
+  }).join('');
+
+  // Mobile cards
+  cards.innerHTML = rows.map(r => {
+    const tags = r.a.map(x => `<span class="irmo-author-tag">${x}</span>`).join('');
+    const note = r.n ? `<span style="font-size:11px;color:#999;font-style:italic;">${r.n} · </span>` : '';
+    const pols = r.p.map(p => {
+      const cls = OC[p.tp] || 'irmo-ob-gov';
+      return `<div style="padding:5px 0;border-bottom:1px solid #f0f0f0;">
+        <a class="irmo-plink" href="${p.u}" target="_blank" rel="noopener">${p.t}</a>
+        <div class="irmo-pmeta"><span class="irmo-ob ${cls}">${p.tp}</span> ${p.o} · ${p.g} · ${p.y}</div>
+      </div>`;
+    }).join('');
+    return `<div class="irmo-card">
+      <div class="irmo-card-head">
+        <div class="irmo-card-title">${r.t}</div>
+        <span class="irmo-cite-n" style="flex-shrink:0;">${r.c}</span>
+      </div>
+      <div class="irmo-card-meta">${tags}<br>${note}<a class="irmo-doi" href="https://doi.org/${r.doi}" target="_blank" rel="noopener">DOI: ${r.doi}</a></div>
+      <div class="irmo-card-policies">
+        <div class="irmo-card-policies-label">Dokumenti javnih politika koji citiraju</div>
+        ${pols}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function irmoFilter() {
+  const author = document.getElementById('irmo-author-f').value;
+  const orgType = document.getElementById('irmo-org-f').value;
+  let rows = DATA;
+  if (author) rows = rows.filter(d => d.a.includes(author));
+  if (orgType) {
+    rows = rows.map(d => ({...d, p: d.p.filter(p => p.tp === orgType)})).filter(d => d.p.length > 0);
+  }
+  renderTable(rows);
+}
+
+window.irmoFilter = irmoFilter;
+init();
+irmoFilter();
+})();
+</script>
